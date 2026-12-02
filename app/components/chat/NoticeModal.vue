@@ -36,7 +36,7 @@ function giveFeedback() {
 </script>
 
 <template>
-  <UModal v-model:open="open" title="DigiBot Masih Dikembangkan" :ui="{ content: 'sm:max-w-md' }">
+  <UModal v-model:open="open" title="DigiBot Masih Dikembangkan" :ui="{ content: 'gb gb-strong border-2 ring-0 sm:max-w-md' }">
     <template #body>
       <div class="flex flex-col items-center gap-4 text-center">
         <div class="gb gb-strong gb-spin flex size-16 items-center justify-center rounded-2xl border-2 text-3xl" aria-hidden="true">🚧</div>
@@ -51,10 +51,17 @@ function giveFeedback() {
     </template>
     <template #footer>
       <div class="flex w-full flex-col-reverse gap-2 sm:flex-row sm:justify-end">
-        <UButton color="neutral" variant="outline" icon="i-lucide-message-square-heart" class="justify-center" @click="giveFeedback">
+        <UButton
+          color="neutral"
+          variant="ghost"
+          icon="i-lucide-message-square-heart"
+          class="gb gb-strong gb-soft justify-center text-slate-800 hover:brightness-95"
+          :ui="{ leadingIcon: 'icon-brand' }"
+          @click="giveFeedback"
+        >
           Beri Masukan
         </UButton>
-        <UButton class="bg-brand justify-center text-white hover:brightness-110" @click="open = false">Baik</UButton>
+        <UButton class="bg-brand-ink justify-center text-white hover:brightness-110" @click="open = false">Baik</UButton>
       </div>
     </template>
   </UModal>

@@ -47,7 +47,7 @@ async function submit() {
 </script>
 
 <template>
-  <UModal v-model:open="open" :dismissible="!sending" title="Beri Masukan" description="Pendapat Anda tentang DigiBot." :ui="{ content: 'sm:max-w-lg' }">
+  <UModal v-model:open="open" :dismissible="!sending" title="Beri Masukan" description="Pendapat Anda tentang DigiBot." :ui="{ content: 'gb gb-strong border-2 ring-0 sm:max-w-lg' }">
     <template #body>
       <!-- Sesudah terkirim -->
       <div v-if="sent" class="flex flex-col items-center gap-3 py-4 text-center">
@@ -122,7 +122,7 @@ async function submit() {
     <template #footer>
       <div class="flex w-full justify-end gap-2">
         <template v-if="sent">
-          <UButton class="bg-brand text-white hover:brightness-110" @click="open = false">Tutup</UButton>
+          <UButton class="bg-brand-ink text-white hover:brightness-110" @click="open = false">Tutup</UButton>
         </template>
         <template v-else>
           <UButton color="neutral" variant="outline" :disabled="sending" @click="open = false">Batal</UButton>
@@ -130,7 +130,7 @@ async function submit() {
             type="submit"
             form="masukan-form"
             icon="i-lucide-send-horizontal"
-            class="bg-brand text-white hover:brightness-110 disabled:brightness-100"
+            class="bg-brand-ink text-white hover:brightness-110 disabled:brightness-100"
             :loading="sending"
             :disabled="!canSubmit"
           >
