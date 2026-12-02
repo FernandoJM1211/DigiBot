@@ -82,9 +82,9 @@ async function doRestart() {
           <!-- Hover avatar atau nama: robot miring & berkedip, kilau nama lebih cepat -->
           <div class="group flex min-w-0 flex-1 cursor-default items-center gap-3">
             <ChatBotAvatar size="lg" online />
-            <div class="min-w-0">
+            <div class="min-w-0 flex-1">
               <h1 class="text-brand text-shimmer w-fit text-xl font-extrabold leading-tight transition-[letter-spacing] duration-300 group-hover:tracking-wide">{{ BOT_NAME }}</h1>
-              <p class="truncate text-xs text-slate-500">{{ BOT_TAGLINE }}</p>
+              <ChatMarqueeText :text="BOT_TAGLINE" class="text-xs text-slate-500" />
             </div>
           </div>
           <div class="sm:hidden"><ChatThemePicker variant="header" /></div>

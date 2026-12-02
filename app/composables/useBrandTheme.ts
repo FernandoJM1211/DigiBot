@@ -42,15 +42,8 @@ export function useBrandTheme() {
     }
   }
 
-  function reset() {
-    localStorage.removeItem(BRAND_STORAGE_KEY)
-    colors.value = { ...DEFAULT_BRAND }
-    apply(DEFAULT_BRAND)
-  }
-
-  const isDefault = computed(() => colors.value.a === DEFAULT_BRAND.a && colors.value.b === DEFAULT_BRAND.b)
-
-  return { colors, set, load, reset, isDefault }
+  // Tidak ada fungsi "kembali ke bawaan": cukup pilih paduan "Default" (K-22).
+  return { colors, set, load }
 }
 
 /**

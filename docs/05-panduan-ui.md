@@ -56,13 +56,13 @@ Jangan menambahkan kelas `bg-*` pada elemen `gb` (menimpa gradien garis).
 | Kotak chat | `gb gb-strong gb-spin border-2`, `max-w-3xl`, layar ≥ lg: `lg:w-3/4` (75% lebar layar); gelembung bot & card pertanyaan maks. `min(85%,42rem)`, gelembung peserta `min(75%,36rem)`; ponsel: jarak 8 px (`p-2`) + `rounded-2xl`, layar ≥ sm: `sm:py-6` + `sm:rounded-3xl` |
 | Kolom ketik (ponsel) | Huruf 16 px (`text-base sm:text-sm`) agar iPhone tidak zoom otomatis |
 | Tinggi halaman | Halaman chat dikunci satu layar (`h-dvh`, `<html>`/`<body>` `overflow-hidden`); hanya area pesan yang di-scroll |
-| Header | Putih; judul `text-brand text-shimmer`; avatar `gb-strong gb-spin float-soft`; garis bawah gradien tipis |
+| Header | Putih; judul `text-brand text-shimmer`; avatar `gb-strong gb-spin float-soft`; garis bawah gradien tipis. Tagline memakai `ChatMarqueeText`: berjalan (jeda di awal, berhenti saat disentuh) hanya bila tidak muat; "kurangi gerakan" → teks terlipat |
 | Area pesan | Hampir putih (brand 4–5% di sudut) |
 | Bubble bot | `gb`, `rounded-2xl rounded-tl-md` |
 | Bubble peserta | `gb bubble-user`, teks `slate-800`, `rounded-2xl rounded-br-md` |
 | Card kategori | Ringkas: ikon + nama saja (deskripsi hanya di tooltip), grid 2 / 3 (`sm`) / 4 (`md`) kolom |
 | Card kategori/pertanyaan | `gb` + ikon `icon-brand`; hover garis pekat + berputar |
-| Pemilih warna tema | `ChatThemePicker`: tombol bulat pojok kanan bawah (≥ sm) / ikon palet di header (ponsel). Isi: 8 paduan siap pakai + grid palet 18 rona × 5 kecerahan untuk Warna 1 & Warna 2 |
+| Pemilih warna tema | `ChatThemePicker`: tombol bulat pojok kanan bawah (≥ sm) / ikon palet di header (ponsel). Isi: 8 paduan siap pakai (pertama = **Default**; tiap paduan dua rona yang kontras, jarak rona ±90–150°, bukan senada) + grid palet 18 rona × 5 kecerahan untuk Warna 1 & Warna 2. Tidak ada tombol "Bawaan" — kembali ke bawaan = pilih paduan Default |
 | Tombol aksi | Pil `gb gb-strong gb-spin-hover` + `text-brand`; hover isi pastel. "Ya, sesuai" emerald → brand-b |
 | Kolom ketik | Dibungkus `gb` (`UTextarea variant="none"`); fokus → garis pekat |
 | Tombol kirim | `bg-brand gb-spin`, ikon putih, membesar sedikit saat hover |

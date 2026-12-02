@@ -7,7 +7,8 @@ import { BRAND_PALETTE, BRAND_PRESETS, type BrandColors } from '~/utils/brand-co
  */
 defineProps<{ variant: 'floating' | 'header' }>()
 
-const { colors, set, reset, isDefault } = useBrandTheme()
+// Kembali ke warna bawaan = pilih paduan "Default" (tidak ada tombol terpisah, K-22).
+const { colors, set } = useBrandTheme()
 
 /** Warna yang sedang diubah lewat grid palet. */
 const target = ref<keyof BrandColors>('a')
@@ -51,21 +52,9 @@ const gradient = (value: BrandColors) => `linear-gradient(135deg, ${value.a}, ${
 
     <template #content>
       <div class="w-[19.5rem] space-y-4 p-4">
-        <div class="flex items-center justify-between gap-2">
-          <div>
-            <p class="text-sm font-semibold text-slate-900">Warna Tema</p>
-            <p class="text-xs text-slate-500">Tersimpan di perangkat ini.</p>
-          </div>
-          <UButton
-            v-if="!isDefault"
-            color="neutral"
-            variant="outline"
-            size="xs"
-            icon="i-lucide-rotate-ccw"
-            @click="reset"
-          >
-            Bawaan
-          </UButton>
+        <div>
+          <p class="text-sm font-semibold text-slate-900">Warna Tema</p>
+          <p class="text-xs text-slate-500">Tersimpan di perangkat ini.</p>
         </div>
 
         <!-- Pratinjau -->

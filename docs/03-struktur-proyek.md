@@ -32,6 +32,7 @@ Perbarui file ini setiap menambah folder, halaman, endpoint, service, atau repos
 | `components/chat/TypingBubble.vue` | `<ChatTypingBubble>` | Indikator "sedang mengetik" |
 | `components/chat/BotLogo.vue` | `<ChatBotLogo>` | Logo robot SVG bergradien (kedip, miring saat hover) |
 | `components/chat/ThemePicker.vue` | `<ChatThemePicker>` | Pemilih 2 warna tema (paduan siap pakai + grid palet) |
+| `components/chat/MarqueeText.vue` | `<ChatMarqueeText>` | Teks satu baris yang berjalan bila tidak muat (tagline header di ponsel) |
 | `components/admin/PageHeader.vue` | `<AdminPageHeader>` | Eyebrow + judul + deskripsi + slot tombol |
 | `components/admin/LoadState.vue` | `<AdminLoadState>` | State loading / error / kosong |
 | `components/admin/StatusBadge.vue` | `<AdminStatusBadge>` | Badge status konten |

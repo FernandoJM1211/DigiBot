@@ -8,16 +8,19 @@ export type BrandColors = { a: string, b: string }
 export const DEFAULT_BRAND: BrandColors = { a: '#cb5eee', b: '#4be1ec' }
 export const BRAND_STORAGE_KEY = 'digibot:warna'
 
-/** Paduan warna siap pakai. */
+/**
+ * Paduan warna siap pakai: dua rona yang jelas berbeda (bukan senada), berjarak rona
+ * ±90–150° agar tengah gradien tidak kusam. "Default" = warna bawaan DigiBot (K-22).
+ */
 export const BRAND_PRESETS: { name: string, colors: BrandColors }[] = [
-  { name: 'Bawaan', colors: DEFAULT_BRAND },
-  { name: 'Senja', colors: { a: '#f97316', b: '#ec4899' } },
-  { name: 'Samudra', colors: { a: '#3b82f6', b: '#2dd4bf' } },
-  { name: 'Hutan', colors: { a: '#22c55e', b: '#a3e635' } },
-  { name: 'Beri', colors: { a: '#8b5cf6', b: '#f472b6' } },
-  { name: 'Mentari', colors: { a: '#f59e0b', b: '#ef4444' } },
-  { name: 'Langit', colors: { a: '#6366f1', b: '#38bdf8' } },
-  { name: 'Mint', colors: { a: '#10b981', b: '#22d3ee' } },
+  { name: 'Default', colors: DEFAULT_BRAND },
+  { name: 'Senja', colors: { a: '#f97316', b: '#8b5cf6' } },
+  { name: 'Permen', colors: { a: '#ec4899', b: '#38bdf8' } },
+  { name: 'Tropis', colors: { a: '#10b981', b: '#facc15' } },
+  { name: 'Aurora', colors: { a: '#6366f1', b: '#2dd4bf' } },
+  { name: 'Laguna', colors: { a: '#0ea5e9', b: '#a3e635' } },
+  { name: 'Koral', colors: { a: '#f43f5e', b: '#fbbf24' } },
+  { name: 'Lavender', colors: { a: '#a78bfa', b: '#34d399' } },
 ]
 
 /** Grid palet: kolom = rona, baris = kecerahan (terang → gelap). */

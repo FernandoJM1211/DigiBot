@@ -298,3 +298,19 @@ basa-basi) ke 10 model kandidat — rincian di docs/02.
   tidak bisa menghabiskan kuota harian.
 
 **Penerapan.** `.env` / `.env.example` / env Vercel (`GEMINI_MODELS`), `gemini.service.ts`, `api/chat/ask.post.ts`, docs/02.
+
+## K-22 — Tagline berjalan di ponsel, paduan warna kontras, preset "Default" (2 Des 2026)
+
+**Konteks.** Di ponsel, tagline header terpotong ("Asisten Virtual Direktorat Teknologi dan Digitalisasi ...")
+karena tempatnya terpakai tombol tema & mulai ulang. Paduan warna lama banyak yang senada (mis. hijau + hijau muda).
+
+**Keputusan.**
+
+- Tagline header menjadi **teks berjalan** bila tidak muat (diam sebentar, lalu bergeser; berhenti saat disentuh).
+  Bila muat (layar lebar), tetap diam. Pengguna "kurangi gerakan" mendapat teks terlipat.
+- 8 paduan siap pakai diganti dengan **dua warna yang kontras**: Default (ungu–cyan), Senja (oranye–ungu),
+  Permen (pink–biru langit), Tropis (hijau–kuning), Aurora (indigo–toska), Laguna (biru langit–hijau limau),
+  Koral (merah mawar–kuning), Lavender (lavender–hijau mint).
+- Paduan bawaan bernama **"Default"**; tombol **"Bawaan"** dihapus (kembali ke bawaan cukup pilih Default).
+
+**Penerapan.** `ChatMarqueeText` (baru), `pages/index.vue`, `utils/brand-colors.ts`, `ChatThemePicker`, `useBrandTheme.ts`, docs/05.
