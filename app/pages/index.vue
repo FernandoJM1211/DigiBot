@@ -179,7 +179,15 @@ async function doRestart() {
             </p>
             <p v-if="remaining <= 100" :class="remaining <= 20 ? 'text-red-600' : ''">Sisa {{ remaining }} karakter</p>
             <p v-else class="flex flex-wrap items-center gap-x-2">
-              <button type="button" class="text-brand font-semibold hover:underline" @click="feedbackOpen = true">Beri masukan</button>
+              <!-- Tombol kecil berlatar agar mudah terlihat (K-23). -->
+              <button
+                type="button"
+                class="gb gb-strong gb-soft group inline-flex items-center gap-1 rounded-full px-2.5 py-1 font-semibold text-slate-800 shadow-sm shadow-brand-a/10 transition hover:-translate-y-px hover:shadow-md"
+                @click="feedbackOpen = true"
+              >
+                <UIcon name="i-lucide-message-square-heart" class="icon-brand size-3.5 group-hover:animate-wiggle" />
+                Beri masukan
+              </button>
               <span class="text-slate-300" aria-hidden="true">|</span>
               <a :href="whatsappLink()" target="_blank" rel="noopener noreferrer" class="text-brand font-semibold hover:underline">
                 WA Admin {{ WHATSAPP_DISPLAY }}
