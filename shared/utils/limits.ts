@@ -8,4 +8,6 @@ export const LIMITS = {
   pengetahuanJudul: 150,
   /** Batas satu sel Google Sheets ±50.000 karakter. */
   pengetahuanIsi: 45_000,
+  /** Pesan masukan dari peserta (K-23). */
+  masukanPesan: 1_000,
 } as const

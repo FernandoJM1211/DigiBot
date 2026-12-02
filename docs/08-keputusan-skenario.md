@@ -314,3 +314,23 @@ karena tempatnya terpakai tombol tema & mulai ulang. Paduan warna lama banyak ya
 - Paduan bawaan bernama **"Default"**; tombol **"Bawaan"** dihapus (kembali ke bawaan cukup pilih Default).
 
 **Penerapan.** `ChatMarqueeText` (baru), `pages/index.vue`, `utils/brand-colors.ts`, `ChatThemePicker`, `useBrandTheme.ts`, docs/05.
+
+## K-23 — Pemberitahuan tahap pengembangan & masukan pengguna (2 Des 2026)
+
+**Konteks.** DigiBot akan langsung dipakai peserta walau masih dikembangkan; pemilik proyek ingin memberi tahu
+peserta dan mengumpulkan pendapat mereka (mirip modal SKM di portal direktorat, tetapi langsung muncul).
+
+**Keputusan.**
+
+- Modal **"DigiBot Masih Dikembangkan"** muncul otomatis saat chat dibuka, tombol **Baik** dan **Beri Masukan**.
+  Setelah ditutup (cara apa pun) tidak muncul lagi **24 jam** di perangkat itu (localStorage, tanpa request).
+- Link **"Beri masukan"** selalu ada di bawah kolom ketik (sebaris dengan WA Admin).
+- Form: penilaian **emoji** opsional (😞 Kecewa · 😐 Biasa · 🙂 Puas · 😃 Sangat puas) + **pesan** wajib (maks. 1.000).
+  **Tanpa kolom nama/kontak**; yang butuh balasan diarahkan ke WA Admin.
+- Keamanan: 3 kiriman/jam & 10/hari per IP, jebakan bot, validasi server, tulis RAW; IP tidak disimpan.
+- Sheet baru `masukan` (docs/04). Menu admin **Masukan**: badge jumlah baru, ringkasan rata-rata & sebaran emoji,
+  klik pesan → otomatis **Dibaca**, **Arsip**/kembalikan. Ringkasan ada di halaman Masukan (bukan di Statistik).
+
+**Penerapan.** `ChatNoticeModal`, `ChatFeedbackModal`, `pages/index.vue`, `api/chat/masukan.post.ts`,
+`api/admin/masukan/*`, `masukan.service.ts`, `masukan.repository.ts`, `pages/admin/masukan.vue`, `useMasukanBaru.ts`,
+`layouts/admin.vue`, `scripts/setup-sheets.ts`.

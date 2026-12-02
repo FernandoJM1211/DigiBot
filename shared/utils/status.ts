@@ -82,3 +82,28 @@ export function modelLabel(model: string): string {
   const variant = (gemini[2] ?? '').split('-').map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join('-')
   return `AI · Gemini ${gemini[1]} ${variant}`
 }
+
+/* ------------------------------ masukan (K-23) ------------------------------ */
+
+/** Status masukan peserta di panel admin. */
+export const MASUKAN_STATUS = {
+  BARU: 'BARU',
+  DIBACA: 'DIBACA',
+  ARSIP: 'ARSIP',
+} as const
+export type MasukanStatus = (typeof MASUKAN_STATUS)[keyof typeof MASUKAN_STATUS]
+
+export const MASUKAN_STATUS_LABEL: Record<MasukanStatus, string> = {
+  BARU: 'Baru',
+  DIBACA: 'Dibaca',
+  ARSIP: 'Arsip',
+}
+
+/** Penilaian emoji pada form masukan (opsional). Nilai disimpan sebagai '1'–'4'. */
+export const MASUKAN_RATINGS = [
+  { value: '1', emoji: '😞', label: 'Kecewa' },
+  { value: '2', emoji: '😐', label: 'Biasa' },
+  { value: '3', emoji: '🙂', label: 'Puas' },
+  { value: '4', emoji: '😃', label: 'Sangat puas' },
+] as const
+export type MasukanRating = (typeof MASUKAN_RATINGS)[number]['value']

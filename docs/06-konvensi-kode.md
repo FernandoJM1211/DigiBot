@@ -111,6 +111,7 @@ Google Sheets tidak punya transaksi. Untuk proses dengan beberapa penulisan:
 
 - [ ] Endpoint admin: `requireAdmin(event)` di baris pertama.
 - [ ] Endpoint publik: `assertRateLimit(...)`, dan hanya mengembalikan data yang aktif & dibutuhkan.
+- [ ] Form publik yang menulis ke sheet: batas per jam & per hari, jebakan bot (kolom tersembunyi `website`), tanpa menyimpan IP/data pribadi (contoh: `api/chat/masukan.post.ts`).
 - [ ] Teks pengguna yang masuk ke prompt AI dibatasi panjangnya; system prompt tetap membatasi jawaban ke bahan.
 - [ ] Semua input dicek tipe dan panjang maksimumnya; `readBody` diperlakukan `unknown`.
 - [ ] Tidak ada `password_hash`, API key, atau `SESSION_SECRET` dalam respons maupun log.

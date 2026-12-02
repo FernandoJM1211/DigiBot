@@ -24,6 +24,8 @@ const draft = ref('')
 const scroller = ref<HTMLElement | null>(null)
 const inputRef = ref<{ textareaRef?: HTMLTextAreaElement } | null>(null)
 const confirmRestart = ref(false)
+/** Form masukan peserta (K-23). */
+const feedbackOpen = ref(false)
 
 const lastMessageId = computed(() => messages.value.at(-1)?.id)
 const remaining = computed(() => LIMITS.pertanyaanBebas - draft.value.length)
@@ -176,9 +178,13 @@ async function doRestart() {
               Jangan menuliskan data pribadi. Jawaban bebas dibuat AI dan bisa kurang tepat.
             </p>
             <p v-if="remaining <= 100" :class="remaining <= 20 ? 'text-red-600' : ''">Sisa {{ remaining }} karakter</p>
-            <a v-else :href="whatsappLink()" target="_blank" rel="noopener noreferrer" class="text-brand font-semibold hover:underline">
-              WA Admin {{ WHATSAPP_DISPLAY }}
-            </a>
+            <p v-else class="flex flex-wrap items-center gap-x-2">
+              <button type="button" class="text-brand font-semibold hover:underline" @click="feedbackOpen = true">Beri masukan</button>
+              <span class="text-slate-300" aria-hidden="true">|</span>
+              <a :href="whatsappLink()" target="_blank" rel="noopener noreferrer" class="text-brand font-semibold hover:underline">
+                WA Admin {{ WHATSAPP_DISPLAY }}
+              </a>
+            </p>
           </div>
         </footer>
       </div>
@@ -188,6 +194,10 @@ async function doRestart() {
     <div class="fixed bottom-6 right-6 z-30 hidden sm:block">
       <ChatThemePicker variant="floating" />
     </div>
+
+    <!-- Pemberitahuan tahap pengembangan + form masukan (K-23) -->
+    <ChatNoticeModal @feedback="feedbackOpen = true" />
+    <ChatFeedbackModal v-model:open="feedbackOpen" />
 
     <!-- Konfirmasi mulai ulang -->
     <UModal v-model:open="confirmRestart" title="Mulai ulang percakapan?" description="Riwayat percakapan di perangkat ini akan dihapus.">

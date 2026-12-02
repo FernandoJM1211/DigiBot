@@ -106,6 +106,24 @@ Dibuat lewat `npm run create-admin`. **Jangan bagikan sheet ini**; berisi hash k
 admin_id	username	nama	password_hash	status	last_login_at	created_at	updated_at
 ```
 
+### `masukan` — ID `MSK-<waktu>-<acak>`
+
+Masukan dari peserta lewat tombol **Beri Masukan** (K-23). Ditambah dengan ID acak (seperti `log_chat`) tanpa
+membaca seluruh sheet. **Tidak menyimpan IP, nama, maupun kontak.**
+
+| # | Kolom | Isi |
+| --- | --- | --- |
+| A | `masukan_id` | ID |
+| B | `pesan` | Isi masukan (maks. 1.000 karakter) |
+| C | `penilaian` | `1` 😞 Kecewa · `2` 😐 Biasa · `3` 🙂 Puas · `4` 😃 Sangat puas · kosong = tidak menilai |
+| D | `status` | `BARU` / `DIBACA` (otomatis saat admin membuka pesan) / `ARSIP` |
+| E | `created_at` | — |
+| F | `updated_at` | — |
+
+```text
+masukan_id	pesan	penilaian	status	created_at	updated_at
+```
+
 ## Menambah Sheet Baru (checklist)
 
 1. Tambahkan ke daftar `SHEETS` di `scripts/setup-sheets.ts`, lalu jalankan `npm run setup-sheets`.

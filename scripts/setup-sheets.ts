@@ -12,12 +12,14 @@ import { PERTANYAAN_COLUMNS } from '../server/repositories/pertanyaan.repository
 import { PENGETAHUAN_COLUMNS } from '../server/repositories/pengetahuan.repository'
 import { ADMIN_COLUMNS } from '../server/repositories/admin.repository'
 import { LOG_COLUMNS, LOG_SHEET } from '../server/repositories/log-chat.repository'
+import { MASUKAN_COLUMNS, MASUKAN_SHEET } from '../server/repositories/masukan.repository'
 
 const SHEETS: { name: string, columns: readonly string[] }[] = [
   { name: 'kategori', columns: KATEGORI_COLUMNS },
   { name: 'pertanyaan', columns: PERTANYAAN_COLUMNS },
   { name: 'pengetahuan', columns: PENGETAHUAN_COLUMNS },
   { name: LOG_SHEET, columns: LOG_COLUMNS },
+  { name: MASUKAN_SHEET, columns: MASUKAN_COLUMNS },
   { name: 'admin', columns: ADMIN_COLUMNS },
 ]
 

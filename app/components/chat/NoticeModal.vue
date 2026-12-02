@@ -1,0 +1,61 @@
+<script setup lang="ts">
+/**
+ * Pemberitahuan "DigiBot masih dikembangkan" (K-23). Muncul otomatis saat halaman chat dibuka;
+ * setelah ditutup (cara apa pun) tidak muncul lagi selama 24 jam di perangkat yang sama.
+ * Penanda disimpan di localStorage — tidak ada request ke server.
+ */
+const emit = defineEmits<{ feedback: [] }>()
+
+const STORAGE_KEY = 'digibot:pemberitahuan'
+const HIDE_FOR_MS = 24 * 60 * 60 * 1000
+
+const open = ref(false)
+
+onMounted(() => {
+  try {
+    const closedAt = Number(localStorage.getItem(STORAGE_KEY))
+    if (!closedAt || Date.now() - closedAt > HIDE_FOR_MS || closedAt > Date.now()) open.value = true
+  } catch {
+    open.value = true
+  }
+})
+
+watch(open, (value) => {
+  if (value) return
+  try {
+    localStorage.setItem(STORAGE_KEY, String(Date.now()))
+  } catch {
+    // Penyimpanan diblokir (mis. mode privat ketat): modal bisa muncul lagi; tidak masalah.
+  }
+})
+
+function giveFeedback() {
+  open.value = false
+  emit('feedback')
+}
+</script>
+
+<template>
+  <UModal v-model:open="open" title="DigiBot Masih Dikembangkan" :ui="{ content: 'sm:max-w-md' }">
+    <template #body>
+      <div class="flex flex-col items-center gap-4 text-center">
+        <div class="gb gb-strong gb-spin flex size-16 items-center justify-center rounded-2xl border-2 text-3xl" aria-hidden="true">🚧</div>
+        <div class="space-y-2 text-sm leading-6 text-slate-600">
+          <p>
+            Kami sedang mengembangkan <strong class="text-brand">DigiBot</strong> untuk mempermudah Anda mendapatkan informasi.
+            Jawaban mungkin belum selalu tepat.
+          </p>
+          <p>Pendapat dan masukan Anda sangat membantu kami menyempurnakannya.</p>
+        </div>
+      </div>
+    </template>
+    <template #footer>
+      <div class="flex w-full flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+        <UButton color="neutral" variant="outline" icon="i-lucide-message-square-heart" class="justify-center" @click="giveFeedback">
+          Beri Masukan
+        </UButton>
+        <UButton class="bg-brand justify-center text-white hover:brightness-110" @click="open = false">Baik</UButton>
+      </div>
+    </template>
+  </UModal>
+</template>

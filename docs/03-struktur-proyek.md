@@ -33,6 +33,8 @@ Perbarui file ini setiap menambah folder, halaman, endpoint, service, atau repos
 | `components/chat/BotLogo.vue` | `<ChatBotLogo>` | Logo robot SVG bergradien (kedip, miring saat hover) |
 | `components/chat/ThemePicker.vue` | `<ChatThemePicker>` | Pemilih 2 warna tema (paduan siap pakai + grid palet) |
 | `components/chat/MarqueeText.vue` | `<ChatMarqueeText>` | Teks satu baris yang berjalan bila tidak muat (tagline header di ponsel) |
+| `components/chat/NoticeModal.vue` | `<ChatNoticeModal>` | Pemberitahuan "DigiBot masih dikembangkan" (muncul otomatis, disembunyikan 24 jam setelah ditutup; K-23) |
+| `components/chat/FeedbackModal.vue` | `<ChatFeedbackModal>` | Form masukan: emoji (opsional) + pesan, dengan jebakan bot (K-23) |
 | `components/admin/PageHeader.vue` | `<AdminPageHeader>` | Eyebrow + judul + deskripsi + slot tombol |
 | `components/admin/LoadState.vue` | `<AdminLoadState>` | State loading / error / kosong |
 | `components/admin/StatusBadge.vue` | `<AdminStatusBadge>` | Badge status konten |
@@ -52,6 +54,7 @@ Perbarui file ini setiap menambah folder, halaman, endpoint, service, atau repos
 | `/admin/kategori` | `admin/kategori.vue` | Kelola kategori |
 | `/admin/pertanyaan` | `admin/pertanyaan.vue` | Kelola pertanyaan siap pakai |
 | `/admin/pengetahuan` | `admin/pengetahuan.vue` | Kelola bahan pengetahuan AI |
+| `/admin/masukan` | `admin/masukan.vue` | Masukan pengguna: ringkasan penilaian, baca (otomatis Dibaca), arsip |
 
 Halaman `/admin/**` dirender di sisi klien saja (`routeRules` `ssr: false`).
 
@@ -63,6 +66,7 @@ Halaman `/admin/**` dirender di sisi klien saja (`routeRules` `ssr: false`).
 | `POST /api/chat/faq` | Publik, 60/menit/IP | Jawaban card pertanyaan `{ pertanyaanId, sesiId }` |
 | `POST /api/chat/ask` | Publik, 10/menit & 30/hari/IP | Pertanyaan ketikan `{ pertanyaan, riwayat, sesiId, lewatiFaq }` → `tipe: faq / saran / ai` |
 | `POST /api/chat/feedback` | Publik, 30/menit/IP | Penilaian `{ logId, logRef, feedback }` |
+| `POST /api/chat/masukan` | Publik, 3/jam & 10/hari/IP | Masukan `{ pesan, penilaian?, website }` (`website` = jebakan bot) |
 | `POST /api/admin/login` | Publik, 10/15 menit/IP | Masuk |
 | `POST /api/admin/logout` | — | Keluar |
 | `GET /api/admin/me` | Admin | Data admin login |
@@ -76,6 +80,9 @@ Halaman `/admin/**` dirender di sisi klien saja (`routeRules` `ssr: false`).
 | `GET/POST /api/admin/pengetahuan` | Admin | Daftar / tambah pengetahuan |
 | `PATCH /api/admin/pengetahuan/[id]` | Admin | Ubah / ubah status |
 | `POST /api/admin/pengetahuan/urutan` | Admin | Simpan urutan bahan (`{ ids }`) |
+| `GET /api/admin/masukan` | Admin | Daftar masukan (terbaru di atas) |
+| `GET /api/admin/masukan/baru` | Admin | Jumlah masukan berstatus BARU (badge menu) |
+| `PATCH /api/admin/masukan/[id]` | Admin | Ubah status `{ status: BARU / DIBACA / ARSIP }` |
 
 ## Services
 
@@ -88,6 +95,7 @@ Halaman `/admin/**` dirender di sisi klien saja (`routeRules` `ssr: false`).
 | `gemini.service.ts` | Panggilan Gemini REST + fallback & cooldown model |
 | `log.service.ts` | Simpan log chat + `logRef` bertanda tangan, simpan feedback |
 | `stats.service.ts` | Hitung statistik dari log |
+| `masukan.service.ts` | Simpan masukan peserta, daftar & ubah status (K-23) |
 | `admin-content.service.ts` | CRUD kategori/pertanyaan/pengetahuan (+ hapus cache) |
 | `auth.service.ts` | Login admin (bcrypt) |
 

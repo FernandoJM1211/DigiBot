@@ -15,7 +15,12 @@ const menu = [
   { label: 'Kategori', icon: 'i-lucide-layout-grid', to: '/admin/kategori', animation: 'group-hover:animate-quarter' },
   { label: 'Pertanyaan', icon: 'i-lucide-message-circle-question', to: '/admin/pertanyaan', animation: 'group-hover:animate-hop-up' },
   { label: 'Pengetahuan AI', icon: 'i-lucide-book-open', to: '/admin/pengetahuan', animation: 'group-hover:animate-wiggle' },
+  { label: 'Masukan', icon: 'i-lucide-message-square-heart', to: '/admin/masukan', animation: 'group-hover:animate-pop' },
 ]
+
+// Badge jumlah masukan baru di menu "Masukan" (K-23).
+const { jumlah: masukanBaru, refresh: refreshMasukanBaru } = useMasukanBaru()
+onMounted(refreshMasukanBaru)
 
 const isActive = (to: string) => (to === '/admin' ? route.path === '/admin' : route.path.startsWith(to))
 
@@ -55,6 +60,11 @@ watch(() => route.path, () => {
         >
           <UIcon :name="item.icon" class="size-5" :class="[isActive(item.to) ? 'icon-brand' : '', item.animation]" />
           {{ item.label }}
+          <span
+            v-if="item.to === '/admin/masukan' && masukanBaru > 0"
+            class="bg-brand ms-auto min-w-6 rounded-full px-1.5 py-0.5 text-center text-xs font-semibold text-white"
+            :aria-label="`${masukanBaru} masukan baru`"
+          >{{ masukanBaru > 99 ? '99+' : masukanBaru }}</span>
         </NuxtLink>
 
         <div class="my-3 h-px bg-gradient-to-r from-brand-a/30 via-slate-100 to-brand-b/40" />

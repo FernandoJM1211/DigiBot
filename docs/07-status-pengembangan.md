@@ -17,6 +17,7 @@ Legenda: ✅ selesai · 🚧 sebagian · ❌ belum. Per 25 Nov 2026.
 | Penilaian 👍/👎 | ✅ | Tidak muncul untuk balasan bukan-pertanyaan (K-15) dan arahan ke WhatsApp (K-19) |
 | Deteksi sapaan (daftar kata + penanda AI) | ✅ | K-15 |
 | Riwayat di browser + mulai ulang | ✅ | |
+| Pemberitahuan "masih dikembangkan" + form masukan (emoji + pesan) | ✅ | K-23; muncul lagi 24 jam setelah ditutup |
 
 ## Admin
 
@@ -29,6 +30,7 @@ Legenda: ✅ selesai · 🚧 sebagian · ❌ belum. Per 25 Nov 2026.
 | Statistik 7/30/90 hari | ✅ | Kartu & label diperbarui (K-16) |
 | Kelola akun admin dari panel | ❌ | Sementara lewat script |
 | Ekspor log | ❌ | Bisa langsung dari sheet `log_chat` |
+| Masukan pengguna (badge baru, ringkasan emoji, arsip) | ✅ | K-23 |
 
 ## Known Issues / Utang Teknis
 
