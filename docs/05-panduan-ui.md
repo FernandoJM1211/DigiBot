@@ -55,6 +55,7 @@ Jangan menambahkan kelas `bg-*` pada elemen `gb` (menimpa gradien garis).
 | Latar halaman | Kelas `page-bg` (chat, login, admin): putih, rona tema di sudut kiri atas & kanan bawah + pita tipis di bawah; dua blur tipis |
 | Kotak chat | `gb gb-strong gb-spin border-2`, `max-w-3xl`, layar ≥ lg: `lg:w-3/4` (75% lebar layar); gelembung bot & card pertanyaan maks. `min(85%,42rem)`, gelembung peserta `min(75%,36rem)`; ponsel: jarak 8 px (`p-2`) + `rounded-2xl`, layar ≥ sm: `sm:py-6` + `sm:rounded-3xl` |
 | Kolom ketik (ponsel) | Huruf 16 px (`text-base sm:text-sm`) agar iPhone tidak zoom otomatis |
+| Kerapatan ponsel (K-24) | Di bawah `sm` hanya **jarak** yang dirapatkan, ukuran teks tetap (bubble 14 px): avatar header 40 px (`size-10 sm:size-12`), judul `text-lg sm:text-xl`, padding header/area chat/footer & bubble lebih kecil, jarak antarpesan `space-y-4 sm:space-y-5`, catatan bawah versi pendek |
 | Tinggi halaman | Halaman chat dikunci satu layar (`h-dvh`, `<html>`/`<body>` `overflow-hidden`); hanya area pesan yang di-scroll |
 | Header | Putih; judul `text-brand text-shimmer`; avatar `gb-strong gb-spin float-soft`; garis bawah gradien tipis. Tagline memakai `ChatMarqueeText`: berjalan (jeda di awal, berhenti saat disentuh) hanya bila tidak muat; "kurangi gerakan" → teks terlipat |
 | Area pesan | Hampir putih (brand 4–5% di sudut) |

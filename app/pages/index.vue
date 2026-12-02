@@ -80,12 +80,13 @@ async function doRestart() {
       <!-- Kotak chat: garis tepi gradien tipis yang berputar pelan -->
       <div class="gb gb-strong gb-spin flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border-2 shadow-2xl shadow-brand-a/10 sm:rounded-3xl">
         <!-- Header -->
-        <header class="relative flex items-center gap-3 px-4 py-3.5 sm:px-5">
+        <!-- Ponsel: jarak lebih rapat (K-24); ukuran teks tetap. -->
+        <header class="relative flex items-center gap-2 px-3 py-2.5 sm:gap-3 sm:px-5 sm:py-3.5">
           <!-- Hover avatar atau nama: robot miring & berkedip, kilau nama lebih cepat -->
-          <div class="group flex min-w-0 flex-1 cursor-default items-center gap-3">
+          <div class="group flex min-w-0 flex-1 cursor-default items-center gap-2.5 sm:gap-3">
             <ChatBotAvatar size="lg" online />
             <div class="min-w-0 flex-1">
-              <h1 class="text-brand text-shimmer w-fit text-xl font-extrabold leading-tight transition-[letter-spacing] duration-300 group-hover:tracking-wide">{{ BOT_NAME }}</h1>
+              <h1 class="text-brand text-shimmer w-fit text-lg font-extrabold sm:text-xl leading-tight transition-[letter-spacing] duration-300 group-hover:tracking-wide">{{ BOT_NAME }}</h1>
               <ChatMarqueeText :text="BOT_TAGLINE" class="text-xs text-slate-500" />
             </div>
           </div>
@@ -105,9 +106,9 @@ async function doRestart() {
         </header>
 
         <!-- Pesan -->
-        <div ref="scroller" class="min-h-0 flex-1 overflow-y-auto bg-gradient-to-br from-brand-a/[0.04] via-white to-brand-b/[0.05] px-3 py-5 sm:px-5" aria-live="polite">
+        <div ref="scroller" class="min-h-0 flex-1 overflow-y-auto bg-gradient-to-br from-brand-a/[0.04] via-white to-brand-b/[0.05] px-2.5 py-4 sm:px-5 sm:py-5" aria-live="polite">
           <ClientOnly>
-            <div class="space-y-5">
+            <div class="space-y-4 sm:space-y-5">
               <UAlert
                 v-if="menuError"
                 color="warning"
@@ -139,7 +140,7 @@ async function doRestart() {
         </div>
 
         <!-- Input pertanyaan -->
-        <footer class="relative px-3 pb-3 pt-3 sm:px-5">
+        <footer class="relative px-2.5 py-2.5 sm:px-5 sm:py-3">
           <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-brand-a/50 via-slate-100 to-brand-b/60" aria-hidden="true" />
           <form class="flex items-end gap-2" @submit.prevent="submit">
             <!-- Kolom ketik bergaris gradien; lebih pekat saat aktif -->
@@ -175,7 +176,8 @@ async function doRestart() {
           <div class="mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[11px] leading-4 text-slate-500">
             <p>
               <UIcon name="i-lucide-shield-alert" class="icon-brand mr-0.5 inline-block size-3.5 align-[-3px]" />
-              Jangan menuliskan data pribadi. Jawaban bebas dibuat AI dan bisa kurang tepat.
+              <span class="sm:hidden">Jangan tulis data pribadi. Jawaban AI bisa kurang tepat.</span>
+              <span class="hidden sm:inline">Jangan menuliskan data pribadi. Jawaban bebas dibuat AI dan bisa kurang tepat.</span>
             </p>
             <p v-if="remaining <= 100" :class="remaining <= 20 ? 'text-red-600' : ''">Sisa {{ remaining }} karakter</p>
             <p v-else class="flex flex-wrap items-center gap-x-2">

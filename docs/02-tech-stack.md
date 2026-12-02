@@ -93,7 +93,10 @@ Variabel dibaca lewat `process.env` agar repository bisa dipakai script CLI.
 1. Push ke GitHub → *Import Project* di Vercel (preset Nuxt terdeteksi otomatis).
 2. Isi env di Vercel: `GOOGLE_SPREADSHEET_ID`, `GOOGLE_SERVICE_ACCOUNT_JSON` (isi JSON, sebaiknya base64),
    `GEMINI_API_KEY`, `GEMINI_MODELS`, `SESSION_SECRET`.
-3. Catatan serverless: cache konten, cache jawaban, cooldown model, dan rate limit tersimpan di memori
+3. Region fungsi: **Singapura (`sin1`)**, ditetapkan di `nuxt.config.ts` (`nitro.vercel.functions.regions`) — pengaturan
+   di dashboard saja tidak terbaca oleh hasil build Nuxt. Cek: header `X-Vercel-Id` respons `/api/...` harus `sin1::sin1::…`.
+   Paket Hobby hanya boleh 1 region.
+4. Catatan serverless: cache konten, cache jawaban, cooldown model, dan rate limit tersimpan di memori
    **per instance** (lihat docs/07).
 
 ## Tool Pengembangan

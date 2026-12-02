@@ -334,3 +334,16 @@ peserta dan mengumpulkan pendapat mereka (mirip modal SKM di portal direktorat, 
 **Penerapan.** `ChatNoticeModal`, `ChatFeedbackModal`, `pages/index.vue`, `api/chat/masukan.post.ts`,
 `api/admin/masukan/*`, `masukan.service.ts`, `masukan.repository.ts`, `pages/admin/masukan.vue`, `useMasukanBaru.ts`,
 `layouts/admin.vue`, `scripts/setup-sheets.ts`.
+
+## K-24 — Modal tidak tertutup tak sengaja, tampilan ponsel lebih rapat, region Singapura (2 Des 2026)
+
+**Keputusan.**
+
+- Modal pemberitahuan berjudul **"Pengembangan DigiBot"**; **tidak tertutup** karena klik di luar modal atau Esc.
+  Hanya tertutup lewat ×, **Baik**, atau **Beri Masukan** (agar pesan tidak hilang karena klik terburu-buru).
+- Ponsel: **ukuran teks tidak diperkecil** (banyak peserta ASN; bubble tetap 14 px, kolom ketik 16 px), yang dirapatkan
+  hanya jarak/padding, avatar header, dan judul; catatan di bawah kolom ketik dipersingkat. Layar ≥ sm tidak berubah.
+- Fungsi Vercel di **Singapura (`sin1`)** lewat `nuxt.config.ts`; pengaturan region di dashboard tidak terbaca
+  (respons tetap `sin1::iad1`).
+
+**Penerapan.** `ChatNoticeModal`, `ChatBotAvatar`, `ChatMessageItem`, `pages/index.vue`, `nuxt.config.ts`, docs/02, docs/05.

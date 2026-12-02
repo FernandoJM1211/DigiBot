@@ -11,9 +11,9 @@ withDefaults(defineProps<{ size?: 'sm' | 'lg', online?: boolean }>(), { size: 's
   <div class="group relative shrink-0">
     <div
       class="gb gb-soft flex items-center justify-center"
-      :class="size === 'lg' ? 'gb-strong gb-spin float-soft size-12 rounded-2xl border-2' : 'size-8 rounded-xl'"
+      :class="size === 'lg' ? 'gb-strong gb-spin float-soft size-10 rounded-xl border-2 sm:size-12 sm:rounded-2xl' : 'size-8 rounded-xl'"
     >
-      <ChatBotLogo :blink="size === 'lg'" :class="size === 'lg' ? 'size-8' : 'size-5'" />
+      <ChatBotLogo :blink="size === 'lg'" :class="size === 'lg' ? 'size-7 sm:size-8' : 'size-5'" />
     </div>
     <span
       v-if="online"

@@ -38,7 +38,7 @@ const HOVER_BORDER = 'gb-spin-hover enabled:hover:[--gb-from:var(--color-brand-a
   <!-- Pesan peserta -->
   <div v-if="message.from === 'user'" class="animate-msg-in flex justify-end">
     <div class="max-w-[85%] sm:max-w-[min(75%,36rem)]">
-      <div class="gb bubble-user whitespace-pre-line break-words rounded-2xl rounded-br-md px-4 py-2.5 text-sm leading-6 text-slate-800 shadow-sm shadow-brand-a/10">
+      <div class="gb bubble-user whitespace-pre-line break-words rounded-2xl rounded-br-md px-3.5 py-2 text-sm sm:px-4 sm:py-2.5 leading-6 text-slate-800 shadow-sm shadow-brand-a/10">
         {{ message.text }}
       </div>
       <p class="mt-1 text-right text-[11px] text-slate-500">{{ time }}</p>
@@ -49,8 +49,8 @@ const HOVER_BORDER = 'gb-spin-hover enabled:hover:[--gb-from:var(--color-brand-a
   <div v-else class="animate-msg-in flex items-start gap-2">
     <ChatBotAvatar class="mt-0.5" />
 
-    <div class="min-w-0 flex-1 space-y-3">
-      <div class="gb w-fit max-w-full rounded-2xl rounded-tl-md px-4 py-3 shadow-sm sm:max-w-[min(85%,42rem)]">
+    <div class="min-w-0 flex-1 space-y-2.5 sm:space-y-3">
+      <div class="gb w-fit max-w-full rounded-2xl rounded-tl-md px-3.5 py-2.5 shadow-sm sm:px-4 sm:py-3 sm:max-w-[min(85%,42rem)]">
         <!-- Aman: formatMessage meng-escape seluruh teks sebelum menambahkan tag yang diizinkan. -->
         <div class="chat-content break-words text-sm leading-6 text-slate-700" v-html="html" />
 
@@ -132,7 +132,7 @@ const HOVER_BORDER = 'gb-spin-hover enabled:hover:[--gb-from:var(--color-brand-a
           :key="option.id"
           type="button"
           :disabled="!interactive"
-          class="gb group flex w-full items-start gap-2.5 rounded-2xl px-3.5 py-2.5 text-left text-sm text-slate-700 shadow-sm transition enabled:hover:translate-x-1 enabled:hover:text-slate-900 enabled:hover:shadow-md enabled:hover:shadow-brand-a/15 disabled:cursor-default disabled:opacity-60"
+          class="gb group flex w-full items-start gap-2.5 rounded-2xl px-3 py-2 text-left text-sm sm:px-3.5 sm:py-2.5 text-slate-700 shadow-sm transition enabled:hover:translate-x-1 enabled:hover:text-slate-900 enabled:hover:shadow-md enabled:hover:shadow-brand-a/15 disabled:cursor-default disabled:opacity-60"
           :class="HOVER_BORDER"
           @click="emit('select', option)"
         >
