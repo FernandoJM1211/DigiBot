@@ -36,7 +36,16 @@ function giveFeedback() {
 </script>
 
 <template>
-  <UModal v-model:open="open" title="DigiBot Masih Dikembangkan" :ui="{ content: 'gb gb-strong border-2 ring-0 sm:max-w-md' }">
+  <!--
+    :dismissible="false" → tidak tertutup karena klik di luar modal atau tombol Esc, supaya pesan tidak
+    hilang tak sengaja. Tutup hanya lewat tombol ×, Baik, atau Beri Masukan.
+  -->
+  <UModal
+    v-model:open="open"
+    :dismissible="false"
+    title="Pengembangan DigiBot"
+    :ui="{ content: 'gb gb-strong border-2 ring-0 sm:max-w-md' }"
+  >
     <template #body>
       <div class="flex flex-col items-center gap-4 text-center">
         <div class="gb gb-strong gb-spin flex size-16 items-center justify-center rounded-2xl border-2 text-3xl" aria-hidden="true">🚧</div>

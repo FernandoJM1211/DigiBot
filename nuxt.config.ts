@@ -60,4 +60,14 @@ export default defineNuxtConfig({
     },
     '/admin/**': { ssr: false },
   },
+
+  /*
+   * Fungsi server di Vercel dijalankan di Singapura (sin1) — paling dekat dengan peserta di Indonesia.
+   * Ditulis di kode (bukan hanya di dashboard) agar pasti berlaku di setiap deploy. Paket Hobby: 1 region.
+   */
+  nitro: {
+    vercel: {
+      functions: { regions: ['sin1'] },
+    },
+  },
 })
