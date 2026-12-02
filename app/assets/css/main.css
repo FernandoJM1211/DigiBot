@@ -1,0 +1,320 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+
+  /* Warna merek halaman chat (referensi ikon Lordicon "wired-gradient"). */
+  --color-brand-a: #cb5eee;
+  --color-brand-b: #4be1ec;
+  /* Versi lebih tua untuk TEKS di atas putih (kontras ≥ 4,5:1). */
+  --color-brand-a-ink: #b244d4; /* = inkColor(#cb5eee), app/utils/brand-colors.ts */
+  --color-brand-b-ink: #05848c; /* = inkColor(#4be1ec) */
+
+  /* Animasi mikro (dipakai mis. `group-hover:animate-wiggle`). */
+  --animate-spin-once: spin-once 0.7s ease-in-out;
+  --animate-wiggle: wiggle 0.55s ease-in-out;
+  --animate-pop: pop 0.4s ease-out;
+  --animate-twinkle: twinkle 0.7s ease-in-out;
+  --animate-quarter: quarter 0.45s ease-in-out;
+  --animate-hop-up: hop-up 0.5s ease-out;
+  --animate-hop-down: hop-down 0.5s ease-out;
+  --animate-fly: fly 0.7s ease-in-out;
+  --animate-ring: ring 0.6s ease-in-out;
+  --animate-msg-in: msg-in 0.35s ease-out both;
+
+  @keyframes spin-once {
+    to { transform: rotate(-360deg); }
+  }
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(0); }
+    25% { transform: rotate(-14deg) scale(1.08); }
+    50% { transform: rotate(10deg) scale(1.08); }
+    75% { transform: rotate(-6deg); }
+  }
+  @keyframes pop {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.35); }
+  }
+  @keyframes twinkle {
+    0%, 100% { transform: rotate(0) scale(1); }
+    40% { transform: rotate(20deg) scale(1.3); }
+    70% { transform: rotate(-10deg) scale(0.9); }
+  }
+  @keyframes quarter {
+    to { transform: rotate(90deg); }
+  }
+  @keyframes hop-up {
+    0%, 100% { transform: translateY(0) rotate(0); }
+    40% { transform: translateY(-4px) rotate(-12deg); }
+  }
+  @keyframes hop-down {
+    0%, 100% { transform: translateY(0) rotate(0); }
+    40% { transform: translateY(4px) rotate(-12deg); }
+  }
+  @keyframes fly {
+    0% { transform: translate(0, 0); opacity: 1; }
+    45% { transform: translate(14px, -10px) rotate(-10deg); opacity: 0; }
+    46% { transform: translate(-14px, 10px); opacity: 0; }
+    100% { transform: translate(0, 0); opacity: 1; }
+  }
+  @keyframes ring {
+    0%, 100% { transform: rotate(0); }
+    20% { transform: rotate(-18deg); }
+    40% { transform: rotate(16deg); }
+    60% { transform: rotate(-10deg); }
+    80% { transform: rotate(6deg); }
+  }
+  @keyframes msg-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+/* Sudut gradien yang bisa dianimasikan (berputar). */
+@property --gb-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 135deg;
+}
+
+@keyframes gb-rotate {
+  from { --gb-angle: 135deg; }
+  to { --gb-angle: 495deg; }
+}
+
+@keyframes brand-shimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes brand-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+/*
+ * Palet halaman chat (docs/05): #cb5eee → #4be1ec di atas putih.
+ *
+ * .gb  = garis tepi gradien tipis (teknik padding-box/border-box, tetap rapi di sudut membulat).
+ *        Atur lewat variabel:
+ *          --gb-from / --gb-to : warna garis (default: versi lembut brand-a → brand-b)
+ *          --gb-fill           : isi (gambar/gradien; default putih)
+ *          --gb-angle          : sudut gradien (dianimasikan oleh .gb-spin / .gb-spin-hover)
+ *        Diletakkan di layer components agar utility Tailwind (mis. border-2) tetap bisa menimpa.
+ */
+@layer components {
+  .gb {
+    --gb-from: color-mix(in oklab, var(--color-brand-a) 80%, white);
+    --gb-to: color-mix(in oklab, var(--color-brand-b) 85%, white);
+    --gb-fill: linear-gradient(var(--color-white), var(--color-white));
+    border: 1.5px solid transparent;
+    background:
+      var(--gb-fill) padding-box,
+      linear-gradient(var(--gb-angle), var(--gb-from), var(--gb-to)) border-box;
+  }
+
+  /*
+   * Latar halaman: dominan putih, rona warna tema di sudut kiri atas, kanan bawah,
+   * dan pita tipis di bawah (agar celah di bawah kotak chat tidak tampak putih polos).
+   */
+  .page-bg {
+    background-color: var(--color-white);
+    background-image:
+      radial-gradient(45% 34% at 0% 0%, color-mix(in oklab, var(--color-brand-a) 16%, white), transparent 70%),
+      radial-gradient(45% 34% at 100% 100%, color-mix(in oklab, var(--color-brand-b) 20%, white), transparent 70%),
+      linear-gradient(to top, color-mix(in oklab, color-mix(in oklab, var(--color-brand-a), var(--color-brand-b)) 14%, white), white 21%);
+  }
+
+  /* Garis gradien penuh warna (kotak chat, avatar, tombol aksi). */
+  .gb-strong {
+    --gb-from: var(--color-brand-a);
+    --gb-to: var(--color-brand-b);
+  }
+
+  /* Isi gradien lembut (kotak ikon, hover tombol). */
+  .gb-soft {
+    --gb-fill: linear-gradient(135deg, color-mix(in oklab, var(--color-brand-a) 12%, white), color-mix(in oklab, var(--color-brand-b) 14%, white));
+  }
+
+  /* Bubble peserta: isi pastel + garis penuh warna, teks gelap (cyan terlalu terang untuk teks putih). */
+  .bubble-user {
+    --gb-from: var(--color-brand-a);
+    --gb-to: var(--color-brand-b);
+    --gb-fill: linear-gradient(135deg, color-mix(in oklab, var(--color-brand-a) 16%, white), color-mix(in oklab, var(--color-brand-b) 18%, white));
+  }
+
+  /* Isi gradien penuh (tombol kirim). Dipakai bersama ikon putih berukuran besar. */
+  .bg-brand {
+    background-image: linear-gradient(var(--gb-angle), var(--color-brand-a), var(--color-brand-b));
+  }
+
+  /* Isi gradien versi gelap ("ink") — aman untuk teks putih (tombol utama). */
+  .bg-brand-ink {
+    background-image: linear-gradient(var(--gb-angle), var(--color-brand-a-ink), var(--color-brand-b-ink));
+  }
+
+  /* Teks bergradien (versi "ink" agar terbaca). */
+  .text-brand {
+    background-image: linear-gradient(120deg, var(--color-brand-a-ink), var(--color-brand-b-ink), var(--color-brand-a-ink));
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Ikon bergradien. Ikon Iconify memakai mask, jadi gradien latar tampil sebagai warna ikon. */
+  .icon-brand {
+    background-image: linear-gradient(var(--gb-angle), var(--color-brand-a), color-mix(in oklab, var(--color-brand-b) 90%, black));
+  }
+
+  /* ---------------------------- animasi ---------------------------- */
+
+  /* Gradien berputar terus (kotak chat, avatar header, tombol kirim). */
+  .gb-spin {
+    animation: gb-rotate 6s linear infinite;
+  }
+
+  /* Gradien berputar saat hover (card, tombol). */
+  .gb-spin-hover:hover:not(:disabled) {
+    animation: gb-rotate 2.5s linear infinite;
+  }
+
+  /* Kilau gradien bergeser (judul). */
+  .text-shimmer {
+    animation: brand-shimmer 6s ease-in-out infinite;
+  }
+
+  .group:hover .text-shimmer,
+  .text-shimmer:hover {
+    animation-duration: 1.4s;
+  }
+
+  /* ------------------------ logo robot (ChatBotLogo) ------------------------ */
+
+  /* Mata berkedip sesekali. */
+  .bot-blink .bot-eye {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: bot-blink 4.5s ease-in-out infinite;
+  }
+
+  /* Hover: kepala miring kiri-kanan, antena memantul, mata berkedip cepat. */
+  .group:hover .bot-head {
+    transform-box: fill-box;
+    transform-origin: 50% 90%;
+    animation: bot-tilt 0.9s ease-in-out;
+  }
+
+  .group:hover .bot-antenna {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: bot-antenna 0.9s ease-in-out;
+  }
+
+  .group:hover .bot-eye {
+    animation: bot-blink-fast 0.9s ease-in-out;
+  }
+
+  /* Melayang pelan (avatar header). */
+  .float-soft {
+    animation: brand-float 3.5s ease-in-out infinite;
+  }
+}
+
+@keyframes bot-blink {
+  0%, 90%, 100% { transform: scaleY(1); }
+  93% { transform: scaleY(0.1); }
+  96% { transform: scaleY(1); }
+}
+
+@keyframes bot-blink-fast {
+  0%, 30%, 60%, 100% { transform: scaleY(1); }
+  15%, 45% { transform: scaleY(0.1); }
+}
+
+@keyframes bot-tilt {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-9deg); }
+  55% { transform: rotate(7deg); }
+  80% { transform: rotate(-3deg); }
+}
+
+@keyframes bot-antenna {
+  0%, 100% { transform: rotate(0); }
+  30% { transform: rotate(18deg); }
+  60% { transform: rotate(-14deg); }
+}
+
+/* Pengguna yang memilih "kurangi gerakan": semua animasi dimatikan. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/*
+ * Warna "primary" Nuxt UI (tombol utama, fokus, badge primary, tautan) mengikuti warna tema pengguna.
+ * Memakai versi "ink" agar teks putih di atasnya tetap terbaca.
+ */
+:root {
+  --ui-primary: var(--color-brand-a-ink);
+}
+
+/*
+ * Nuxt DevTools (hanya mode dev) menyisipkan elemen inline di akhir <body>; walau tingginya 0, elemen inline
+ * membentuk satu baris teks kosong (±24 px), dan efek cahaya (position: absolute) di dalamnya menjorok ±24 px
+ * di bawah layar. Keduanya membuat halaman setinggi layar bisa di-scroll. Dijadikan block 0 px dan `relative`
+ * agar cahaya itu terpotong; tombol & panel DevTools memakai position: fixed sehingga tetap tampil.
+ */
+body > devframes-onboard {
+  position: relative;
+  display: block;
+  height: 0;
+  overflow: hidden;
+}
+
+/* Judul kolom tabel selalu satu baris (docs/05). */
+th {
+  white-space: nowrap;
+}
+
+/* Garis tipis pemisah antarkolom untuk semua tabel (docs/05). */
+table th + th,
+table td + td {
+  border-left: 1px solid var(--color-slate-200);
+}
+
+/* Isi pesan chat yang dirender dari teks berformat sederhana (app/utils/format-message.ts). */
+.chat-content p + p,
+.chat-content p + ul,
+.chat-content p + ol,
+.chat-content ul + p,
+.chat-content ol + p {
+  margin-top: 0.5rem;
+}
+
+.chat-content ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+
+.chat-content ol {
+  list-style: decimal;
+  padding-left: 1.25rem;
+}
+
+.chat-content li + li {
+  margin-top: 0.125rem;
+}
+
+.chat-content a {
+  color: var(--color-brand-a-ink);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  word-break: break-word;
+}

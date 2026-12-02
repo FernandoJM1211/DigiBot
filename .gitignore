@@ -1,0 +1,25 @@
+# Nuxt
+.output
+.data
+.nuxt
+.nitro
+.cache
+dist
+node_modules
+
+# Log
+logs
+*.log
+
+# Lain-lain
+.DS_Store
+.fleet
+.idea
+.vscode/settings.json
+
+# Env & kredensial (JANGAN di-commit)
+.env
+.env.*
+!.env.example
+credentials/
+*service-account*.json
