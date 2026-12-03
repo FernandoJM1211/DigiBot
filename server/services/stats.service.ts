@@ -97,7 +97,8 @@ export async function getStats(days: number) {
     .filter((log) => log.jenis === CHAT_KIND.BEBAS
       && (log.status !== CHAT_STATUS.TERJAWAB || log.feedback === FEEDBACK.TIDAK))
     .sort((a, b) => b.created_at.localeCompare(a.created_at))
-    .slice(0, 50)
+    // Batas 500 terbaru; tabel admin memakai paginasi (K-26).
+    .slice(0, 500)
     .map((log) => {
       const alasan: AttentionReason = log.status === CHAT_STATUS.DIALIHKAN
         ? ATTENTION_REASON.TIDAK_ADA_DI_BAHAN

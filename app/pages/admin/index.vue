@@ -34,6 +34,11 @@ watch(period, load)
 
 const summary = computed(() => stats.value?.ringkasan)
 
+/** Paginasi tabel "Perlu Perhatian" (K-26). */
+const attentionItems = computed(() => stats.value?.perluPerhatian ?? [])
+const attentionPagination = useTablePagination(attentionItems)
+watch(period, () => attentionPagination.reset())
+
 const percentOf = (value: number, total: number) => (total > 0 ? formatPercent(value, total) : '')
 
 /** Kartu ringkasan: label, angka utama, persentase kecil (opsional) (docs/08 K-16). */
@@ -191,7 +196,7 @@ const ATTENTION_BADGE: Record<AttentionReason, { label: string, color: 'warning'
                 </tr>
               </thead>
               <tbody class="divide-y divide-slate-200">
-                <tr v-for="item in stats.perluPerhatian" :key="item.id">
+                <tr v-for="item in attentionPagination.items.value" :key="item.id">
                   <td class="px-4 py-3 text-slate-600">{{ formatDateTime(item.created_at) }}</td>
                   <td class="truncate px-4 py-3 text-slate-800" :title="item.pertanyaan">{{ item.pertanyaan }}</td>
                   <td class="px-4 py-3 text-center">
@@ -204,6 +209,14 @@ const ATTENTION_BADGE: Record<AttentionReason, { label: string, color: 'warning'
             </table>
           </div>
         </AdminLoadState>
+        <template v-if="attentionItems.length" #footer>
+          <TablePagination
+            v-model:page="attentionPagination.page.value"
+            v-model:page-size="attentionPagination.pageSize.value"
+            :total="attentionItems.length"
+            label="pertanyaan"
+          />
+        </template>
       </UCard>
     </template>
   </div>

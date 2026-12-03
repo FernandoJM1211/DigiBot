@@ -47,7 +47,8 @@ const HOVER_BORDER = 'gb-spin-hover enabled:hover:[--gb-from:var(--color-brand-a
 
   <!-- Pesan bot -->
   <div v-else class="animate-msg-in flex items-start gap-2">
-    <ChatBotAvatar class="mt-0.5" />
+    <!-- Ponsel: tanpa avatar agar bubble memakai lebar penuh (K-26). -->
+    <ChatBotAvatar class="mt-0.5 hidden sm:block" />
 
     <div class="min-w-0 flex-1 space-y-2.5 sm:space-y-3">
       <div class="gb w-fit max-w-full rounded-2xl rounded-tl-md px-3.5 py-2.5 shadow-sm sm:px-4 sm:py-3 sm:max-w-[min(85%,42rem)]">

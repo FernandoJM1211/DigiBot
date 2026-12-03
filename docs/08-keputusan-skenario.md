@@ -354,3 +354,12 @@ peserta dan mengumpulkan pendapat mereka (mirip modal SKM di portal direktorat, 
 tertutup lewat **Baik** atau **Beri Masukan** (klik di luar dan Esc tetap tidak menutup, K-24).
 
 **Penerapan.** `ChatNoticeModal` (`:close="false"`).
+
+## K-26 — Tanpa avatar bot di ponsel; paginasi tabel "Perlu Perhatian" (3 Des 2026)
+
+**Keputusan.**
+
+- Di layar < sm, avatar DigiBot di samping bubble disembunyikan agar bubble memakai lebar penuh. Avatar header tetap.
+- Tabel "Pertanyaan Bebas yang Perlu Perhatian" di Statistik memakai paginasi; data dinaikkan dari 50 ke 500 terbaru.
+
+**Penerapan.** `ChatMessageItem`, `pages/admin/index.vue`, `stats.service.ts`.
