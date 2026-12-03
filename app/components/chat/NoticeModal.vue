@@ -38,11 +38,12 @@ function giveFeedback() {
 <template>
   <!--
     :dismissible="false" → tidak tertutup karena klik di luar modal atau tombol Esc, supaya pesan tidak
-    hilang tak sengaja. Tutup hanya lewat tombol ×, Baik, atau Beri Masukan.
+    hilang tak sengaja. :close="false" → tanpa tombol ×. Tutup hanya lewat Baik atau Beri Masukan (K-25).
   -->
   <UModal
     v-model:open="open"
     :dismissible="false"
+    :close="false"
     title="Pengembangan DigiBot"
     :ui="{ content: 'gb gb-strong border-2 ring-0 sm:max-w-md' }"
   >

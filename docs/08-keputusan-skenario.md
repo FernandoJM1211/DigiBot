@@ -347,3 +347,10 @@ peserta dan mengumpulkan pendapat mereka (mirip modal SKM di portal direktorat, 
   (respons tetap `sin1::iad1`).
 
 **Penerapan.** `ChatNoticeModal`, `ChatBotAvatar`, `ChatMessageItem`, `pages/index.vue`, `nuxt.config.ts`, docs/02, docs/05.
+
+## K-25 — Modal pemberitahuan tanpa tombol × (3 Des 2026)
+
+**Keputusan.** Modal "Pengembangan DigiBot" tidak lagi punya tombol × karena sudah ada tombol **Baik**. Modal hanya
+tertutup lewat **Baik** atau **Beri Masukan** (klik di luar dan Esc tetap tidak menutup, K-24).
+
+**Penerapan.** `ChatNoticeModal` (`:close="false"`).
