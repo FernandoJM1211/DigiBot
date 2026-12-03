@@ -137,6 +137,9 @@ function reloadAll() {
       </UCard>
     </section>
 
+    <!-- Insight AI dari masukan (K-27) -->
+    <AdminInsightCard v-if="!pending && !error && items.length" jenis="masukan" />
+
     <UCard class="gb shadow-sm shadow-brand-a/5 ring-0">
       <template #header>
         <div class="flex flex-wrap items-start justify-between gap-3">

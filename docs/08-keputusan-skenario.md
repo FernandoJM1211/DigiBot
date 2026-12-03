@@ -363,3 +363,23 @@ tertutup lewat **Baik** atau **Beri Masukan** (klik di luar dan Esc tetap tidak 
 - Tabel "Pertanyaan Bebas yang Perlu Perhatian" di Statistik memakai paginasi; data dinaikkan dari 50 ke 500 terbaru.
 
 **Penerapan.** `ChatMessageItem`, `pages/admin/index.vue`, `stats.service.ts`.
+
+## K-27 — Insight AI untuk pertanyaan peserta dan masukan (3 Des 2026)
+
+**Konteks.** Pertanyaan bebas dan masukan bisa banyak; admin ingin tahu topik yang sering ditanyakan, kebutuhan
+kategori/pertanyaan/pengetahuan baru, dan saran peserta tanpa membaca semuanya.
+
+**Keputusan.**
+
+- Kartu **Insight** di Statistik (mengikuti periode 7/30/90 hari, merangkum **semua** pertanyaan bebas beserta
+  status jawabannya) dan di Masukan (masukan yang tidak diarsipkan). Isi: ringkasan, topik/tema + jumlah + contoh,
+  dan usulan (kategori baru, pertanyaan siap pakai, pengetahuan AI, perbaiki jawaban / usulan perbaikan).
+- **Otomatis tanpa cron:** saat halaman dibuka, dirangkum ulang bila > 6 jam **dan** ada data baru (cron Vercel Hobby
+  hanya 1×/hari). **Tombol Rangkum** kapan saja, maks. 1×/5 menit per jenis. Beban: ±1 permintaan Gemini per rangkuman.
+- Keamanan: data peserta = DATA (bukan perintah); baris berisi perintah ke AI tidak dihitung/dikutip; jawaban JSON
+  berskema lalu divalidasi; tautan dihapus, NIP/NIK/HP/email disamarkan; ditampilkan sebagai teks biasa.
+  Diuji dengan data berisi injeksi, tautan phishing, dan data pribadi: lolos.
+- Sheet baru `insight` (docs/04).
+
+**Penerapan.** `insight.service.ts`, `insight.repository.ts`, `api/admin/insight/*`, `utils/insight-input.ts`,
+`shared/types/insight.ts`, `AdminInsightCard`, `gemini.service.ts` (opsi `config`/`budgetMs`/`accept`), `scripts/setup-sheets.ts`.

@@ -72,6 +72,12 @@ export async function generateWithFallback(input: {
   systemPrompt: string
   history: ChatHistoryTurn[]
   question: string
+  /** Pengaturan tambahan (mis. jawaban JSON untuk rangkuman insight, K-27). Default = pengaturan chat. */
+  config?: { temperature?: number, maxOutputTokens?: number, responseMimeType?: string, responseSchema?: unknown }
+  /** Batas waktu total semua model (ms). Default 45 dtk. */
+  budgetMs?: number
+  /** Bila false, jawaban dianggap gagal dan model berikutnya dicoba (mis. JSON tidak valid). */
+  accept?: (text: string) => boolean
 }): Promise<{ text: string, model: string }> {
   const apiKey = process.env.GEMINI_API_KEY
   if (!apiKey) throw new AllModelsFailedError(['GEMINI_API_KEY belum dikonfigurasi'])
@@ -85,8 +91,10 @@ export async function generateWithFallback(input: {
     generationConfig: {
       temperature: 0.3,
       maxOutputTokens: 2048,
+      ...input.config,
     },
   })
+  const budget = input.budgetMs ?? TOTAL_BUDGET_MS
 
   const attempts: string[] = []
   const now = Date.now()
@@ -96,7 +104,7 @@ export async function generateWithFallback(input: {
   const models = ready.length > 0 ? ready : chain
 
   for (const model of models) {
-    const remaining = TOTAL_BUDGET_MS - (Date.now() - now)
+    const remaining = budget - (Date.now() - now)
     if (remaining < 3_000) {
       attempts.push(`${model}: dilewati (batas waktu total habis)`)
       break
@@ -129,6 +137,11 @@ export async function generateWithFallback(input: {
 
       if (!text) {
         attempts.push(`${model}: jawaban kosong (${data?.candidates?.[0]?.finishReason ?? data?.promptFeedback?.blockReason ?? '-'})`)
+        continue
+      }
+
+      if (input.accept && !input.accept(text)) {
+        attempts.push(`${model}: format jawaban tidak sesuai`)
         continue
       }
 

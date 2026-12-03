@@ -124,6 +124,24 @@ membaca seluruh sheet. **Tidak menyimpan IP, nama, maupun kontak.**
 masukan_id	pesan	penilaian	status	created_at	updated_at
 ```
 
+### `insight` — kunci tetap
+
+Rangkuman AI terakhir (K-27). Satu baris per `kunci`, diperbarui di tempat. Boleh dihapus kapan saja (akan dibuat ulang).
+
+| # | Kolom | Isi |
+| --- | --- | --- |
+| A | `kunci` | `statistik-7` / `statistik-30` / `statistik-90` / `masukan` |
+| B | `isi` | JSON hasil rangkuman (sudah divalidasi & dibersihkan) |
+| C | `jumlah_data` | Jumlah pertanyaan/masukan yang dirangkum |
+| D | `tanda_data` | Penanda data (jumlah + waktu data terbaru) untuk mendeteksi data baru |
+| E | `model` | Model Gemini yang dipakai |
+| F | `created_at` | — |
+| G | `updated_at` | Waktu rangkuman terakhir (dasar aturan 6 jam & jeda 5 menit) |
+
+```text
+kunci	isi	jumlah_data	tanda_data	model	created_at	updated_at
+```
+
 ## Menambah Sheet Baru (checklist)
 
 1. Tambahkan ke daftar `SHEETS` di `scripts/setup-sheets.ts`, lalu jalankan `npm run setup-sheets`.

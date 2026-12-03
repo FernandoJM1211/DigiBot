@@ -218,6 +218,9 @@ const ATTENTION_BADGE: Record<AttentionReason, { label: string, color: 'warning'
           />
         </template>
       </UCard>
+
+      <!-- Insight AI dari pertanyaan bebas, mengikuti periode (K-27) -->
+      <AdminInsightCard jenis="statistik" :hari="period" />
     </template>
   </div>
 </template>

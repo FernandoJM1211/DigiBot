@@ -13,6 +13,7 @@ import { PENGETAHUAN_COLUMNS } from '../server/repositories/pengetahuan.reposito
 import { ADMIN_COLUMNS } from '../server/repositories/admin.repository'
 import { LOG_COLUMNS, LOG_SHEET } from '../server/repositories/log-chat.repository'
 import { MASUKAN_COLUMNS, MASUKAN_SHEET } from '../server/repositories/masukan.repository'
+import { INSIGHT_COLUMNS, INSIGHT_SHEET } from '../server/repositories/insight.repository'
 
 const SHEETS: { name: string, columns: readonly string[] }[] = [
   { name: 'kategori', columns: KATEGORI_COLUMNS },
@@ -20,6 +21,7 @@ const SHEETS: { name: string, columns: readonly string[] }[] = [
   { name: 'pengetahuan', columns: PENGETAHUAN_COLUMNS },
   { name: LOG_SHEET, columns: LOG_COLUMNS },
   { name: MASUKAN_SHEET, columns: MASUKAN_COLUMNS },
+  { name: INSIGHT_SHEET, columns: INSIGHT_COLUMNS },
   { name: 'admin', columns: ADMIN_COLUMNS },
 ]
 

@@ -31,6 +31,7 @@ Legenda: ✅ selesai · 🚧 sebagian · ❌ belum. Per 25 Nov 2026.
 | Kelola akun admin dari panel | ❌ | Sementara lewat script |
 | Ekspor log | ❌ | Bisa langsung dari sheet `log_chat` |
 | Masukan pengguna (badge baru, ringkasan emoji, arsip) | ✅ | K-23 |
+| Insight AI pertanyaan peserta (Statistik) & masukan | ✅ | K-27; otomatis saat dibuka bila > 6 jam & ada data baru, tombol Rangkum |
 
 ## Known Issues / Utang Teknis
 

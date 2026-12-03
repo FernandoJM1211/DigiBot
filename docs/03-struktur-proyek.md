@@ -41,6 +41,7 @@ Perbarui file ini setiap menambah folder, halaman, endpoint, service, atau repos
 | `components/admin/ConfirmDeleteModal.vue` | `<AdminConfirmDeleteModal>` | Konfirmasi hapus |
 | `components/admin/DailyChart.vue` | `<AdminDailyChart>` | Grafik batang pertanyaan per hari |
 | `components/admin/DragHandle.vue` | `<AdminDragHandle>` | Ikon pegangan seret-lepas urutan |
+| `components/admin/InsightCard.vue` | `<AdminInsightCard>` | Insight AI (`jenis` statistik/masukan): ringkasan, topik/tema, usulan; otomatis > 6 jam + tombol Rangkum (K-27) |
 | `components/TableActionModal.vue` | `<TableActionModal>` | Modal pilihan aksi baris tabel (cadangan; halaman konten kini langsung ke form, K-17) |
 | `components/TablePagination.vue` | `<TablePagination>` | Footer paginasi tabel |
 
@@ -83,6 +84,8 @@ Halaman `/admin/**` dirender di sisi klien saja (`routeRules` `ssr: false`).
 | `GET /api/admin/masukan` | Admin | Daftar masukan (terbaru di atas) |
 | `GET /api/admin/masukan/baru` | Admin | Jumlah masukan berstatus BARU (badge menu) |
 | `PATCH /api/admin/masukan/[id]` | Admin | Ubah status `{ status: BARU / DIBACA / ARSIP }` |
+| `GET /api/admin/insight?jenis=statistik&hari=7|30|90` / `?jenis=masukan` | Admin | Rangkuman AI terakhir + `perluDiperbarui` (tanpa memanggil AI) |
+| `POST /api/admin/insight` | Admin, 20/jam/IP | Buat rangkuman `{ jenis, hari, paksa }`; `paksa` maks. 1×/5 menit, tanpa `paksa` hanya bila > 6 jam & ada data baru |
 
 ## Services
 
@@ -96,6 +99,7 @@ Halaman `/admin/**` dirender di sisi klien saja (`routeRules` `ssr: false`).
 | `log.service.ts` | Simpan log chat + `logRef` bertanda tangan, simpan feedback |
 | `stats.service.ts` | Hitung statistik dari log |
 | `masukan.service.ts` | Simpan masukan peserta, daftar & ubah status (K-23) |
+| `insight.service.ts` | Insight AI: kumpulkan data (pertanyaan bebas per periode / masukan), prompt + skema JSON, validasi & pembersihan hasil, simpan (K-27) |
 | `admin-content.service.ts` | CRUD kategori/pertanyaan/pengetahuan (+ hapus cache) |
 | `auth.service.ts` | Login admin (bcrypt) |
 
