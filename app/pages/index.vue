@@ -9,7 +9,8 @@ useHead({
   htmlAttrs: { class: 'h-full overflow-hidden' },
   bodyAttrs: { class: 'h-full overflow-hidden' },
   // Pasang warna tema tersimpan sebelum halaman tampil (lihat useBrandTheme).
-  script: [{ innerHTML: brandHeadScript, tagPosition: 'head' }],
+  // + Vercel Web Analytics & Speed Insights khusus halaman chat peserta (K-28).
+  script: [{ innerHTML: brandHeadScript, tagPosition: 'head' }, ...vercelInsightScripts],
 })
 
 const { load: loadBrandTheme } = useBrandTheme()

@@ -383,3 +383,16 @@ kategori/pertanyaan/pengetahuan baru, dan saran peserta tanpa membaca semuanya.
 
 **Penerapan.** `insight.service.ts`, `insight.repository.ts`, `api/admin/insight/*`, `utils/insight-input.ts`,
 `shared/types/insight.ts`, `AdminInsightCard`, `gemini.service.ts` (opsi `config`/`budgetMs`/`accept`), `scripts/setup-sheets.ts`.
+
+## K-28 — Vercel Web Analytics & Speed Insights (4 Des 2026)
+
+**Keputusan.**
+
+- Memakai **Vercel Web Analytics** (kunjungan, negara, perangkat, sumber rujukan) dan **Speed Insights** (kecepatan
+  halaman nyata dari pengunjung) untuk halaman chat.
+- Dipasang sebagai **script resmi tanpa paket npm**: paket `@vercel/analytics` mensyaratkan vue-router 4 (Nuxt 4.7
+  memakai 5) sehingga berisiko gagal install di Vercel; script disajikan dari domain sendiri sehingga CSP tidak dilonggarkan.
+- Hanya di **halaman chat** (bukan admin) agar data mencerminkan peserta; tanpa cookie, isi chat tidak dikirim.
+- Kuota Hobby: Analytics 50.000 event/bulan, Speed Insights 10.000 event/30 hari; bila habis hanya berhenti sementara.
+
+**Penerapan.** `app/utils/vercel-insights.ts`, `pages/index.vue`, docs/02.

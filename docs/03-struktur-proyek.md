@@ -41,6 +41,7 @@ Perbarui file ini setiap menambah folder, halaman, endpoint, service, atau repos
 | `components/admin/ConfirmDeleteModal.vue` | `<AdminConfirmDeleteModal>` | Konfirmasi hapus |
 | `components/admin/DailyChart.vue` | `<AdminDailyChart>` | Grafik batang pertanyaan per hari |
 | `components/admin/DragHandle.vue` | `<AdminDragHandle>` | Ikon pegangan seret-lepas urutan |
+| `utils/vercel-insights.ts` | — | Script Vercel Web Analytics & Speed Insights (halaman chat, production saja; K-28) |
 | `components/admin/InsightCard.vue` | `<AdminInsightCard>` | Insight AI (`jenis` statistik/masukan): ringkasan, topik/tema, usulan; otomatis > 6 jam + tombol Rangkum (K-27) |
 | `components/TableActionModal.vue` | `<TableActionModal>` | Modal pilihan aksi baris tabel (cadangan; halaman konten kini langsung ke form, K-17) |
 | `components/TablePagination.vue` | `<TablePagination>` | Footer paginasi tabel |
