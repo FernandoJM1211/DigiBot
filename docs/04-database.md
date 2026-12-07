@@ -66,7 +66,7 @@ pengetahuan_id	judul	isi	urutan	status	created_at	updated_at
 
 ### `log_chat` — ID `LOG-<yyyymmddhhmmss>-<acak>`
 
-Satu baris per pertanyaan peserta. Ditulis tanpa membaca sheet; feedback memperbarui kolom J–L baris itu.
+Satu baris per pertanyaan peserta. Ditulis tanpa membaca sheet; feedback memperbarui kolom J–L baris itu, hanya sekali (penilaian berikutnya diabaikan).
 
 | # | Kolom | Isi |
 | --- | --- | --- |

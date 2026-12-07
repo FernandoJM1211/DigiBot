@@ -55,11 +55,15 @@ export async function findAllLogs(): Promise<LogRecord[]> {
     .map((row) => Object.fromEntries(LOG_COLUMNS.map((column, index) => [column, row[index] ?? ''])) as LogRecord)
 }
 
-/** Menulis feedback ke baris tertentu, setelah memastikan baris itu memang milik `logId`. */
+/**
+ * Menulis feedback ke baris tertentu, setelah memastikan baris itu memang milik `logId`.
+ * Hanya SEKALI per log: bila sudah ada penilaian, tidak ditulis ulang (hemat kuota tulis, audit K-29).
+ */
 export async function updateLogFeedback(rowNumber: number, logId: string, feedback: string): Promise<boolean> {
   const last = columnLetter('updated_at')
   const [row] = await getSheetRange(LOG_SHEET, `A${rowNumber}:${last}${rowNumber}`)
   if (row?.[0] !== logId) return false
+  if (row[LOG_COLUMNS.indexOf('feedback')]) return true
 
   // Kolom feedback, created_at, updated_at berurutan; created_at ditulis ulang apa adanya.
   const from = columnLetter('feedback')

@@ -64,10 +64,10 @@ Halaman `/admin/**` dirender di sisi klien saja (`routeRules` `ssr: false`).
 
 | Method & Path | Akses | Fungsi |
 | --- | --- | --- |
-| `GET /api/chat/menu` | Publik | Kategori + pertanyaan aktif (tanpa jawaban) |
-| `POST /api/chat/faq` | Publik, 60/menit/IP | Jawaban card pertanyaan `{ pertanyaanId, sesiId }` |
+| `GET /api/chat/menu` | Publik, 60/menit/IP | Kategori + pertanyaan aktif (tanpa jawaban) |
+| `POST /api/chat/faq` | Publik, 20/menit/IP | Jawaban card pertanyaan `{ pertanyaanId, sesiId }` |
 | `POST /api/chat/ask` | Publik, 10/menit & 30/hari/IP | Pertanyaan ketikan `{ pertanyaan, riwayat, sesiId, lewatiFaq }` → `tipe: faq / saran / ai` |
-| `POST /api/chat/feedback` | Publik, 30/menit/IP | Penilaian `{ logId, logRef, feedback }` |
+| `POST /api/chat/feedback` | Publik, 30/menit/IP | Penilaian `{ logId, logRef, feedback }`; hanya tersimpan sekali per jawaban |
 | `POST /api/chat/masukan` | Publik, 3/jam & 10/hari/IP | Masukan `{ pesan, penilaian?, website }` (`website` = jebakan bot) |
 | `POST /api/admin/login` | Publik, 10/15 menit/IP | Masuk |
 | `POST /api/admin/logout` | — | Keluar |

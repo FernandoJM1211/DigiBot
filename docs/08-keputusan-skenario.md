@@ -396,3 +396,24 @@ kategori/pertanyaan/pengetahuan baru, dan saran peserta tanpa membaca semuanya.
 - Kuota Hobby: Analytics 50.000 event/bulan, Speed Insights 10.000 event/30 hari; bila habis hanya berhenti sementara.
 
 **Penerapan.** `app/utils/vercel-insights.ts`, `pages/index.vue`, docs/02.
+
+## K-29 — Audit keamanan (skill Cloudflare `security-audit`) dan perbaikannya (7 Des 2026)
+
+**Konteks.** Audit dari kode sumber memakai skill Cloudflare `security-audit` (profil *quick*): pemetaan,
+perburuan, lalu verifikasi oleh agen terpisah. Situs live tidak diuji. Tidak ada temuan kritis/tinggi.
+
+**Keputusan (disetujui pemilik proyek).**
+
+- **Diperbaiki — XSS di `formatMessage` (rendah):** tautan markdown dan URL polos diproses dalam satu regex agar
+  HTML tautan tidak diproses dua kali (sebelumnya jawaban FAQ berisi `(` di URL bisa menyisipkan atribut
+  `onmouseover`). URL bertanda kurung `( )` tidak lagi dijadikan tautan.
+- **Diperbaiki — banjir log `log_chat`:** batas `/api/chat/faq` turun dari 60 ke **20/menit/IP** (setiap klik
+  menulis satu baris dan memakai kuota tulis Sheets yang sama dengan panel admin); penilaian 👍/👎 dan konfirmasi
+  "Ya/Bukan" hanya **tersimpan sekali** per jawaban.
+- **Diperbaiki — kepatuhan aturan wajib no. 2:** `/api/chat/menu` diberi rate limit 60/menit/IP.
+- **Risiko diterima:** IP dari `X-Forwarded-For` (aman di Vercel) dan kuota Gemini bersama (docs/07 no. 7–8).
+- **Bukan celah (dicek):** penyaring tautan AI berbasis substring (hanya berdampak ke penanya sendiri) dan
+  injeksi prompt ke Insight AI (hasil berskema, dibersihkan, tampil sebagai teks biasa).
+
+**Penerapan.** `app/utils/format-message.ts`, `server/api/chat/faq.post.ts`, `server/api/chat/menu.get.ts`,
+`server/repositories/log-chat.repository.ts`, docs/03, 04, 07.

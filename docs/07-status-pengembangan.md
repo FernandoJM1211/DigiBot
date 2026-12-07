@@ -43,6 +43,8 @@ Legenda: ✅ selesai · 🚧 sebagian · ❌ belum. Per 25 Nov 2026.
 | 4 | Sesi admin berupa cookie bertanda tangan (8 jam) | Admin yang dinonaktifkan tetap bisa masuk sampai sesi habis | Ganti `SESSION_SECRET` untuk memaksa semua keluar |
 | 5 | Bahan pengetahuan dikirim utuh di setiap pertanyaan | Token per pertanyaan naik seiring bahan bertambah | Pantau di halaman Pengetahuan AI; RAG bila perlu |
 | 6 | Belum ada pengujian tampilan di browser oleh asisten | — | Pemilik proyek mencoba setelah setup |
+| 7 | Rate limit membaca IP dari `X-Forwarded-For` (K-29) | Aman di Vercel (header ditimpa Vercel); bisa dipalsukan bila pindah hosting | Saat pindah hosting, ambil IP dari header tepercaya platform |
+| 8 | Kuota Gemini tier gratis dipakai bersama semua peserta + Insight (K-29) | Beberapa IP iseng bisa menghabiskan kuota harian → pertanyaan bebas "sibuk" sampai reset ±15.00 WIB | Diterima; card FAQ & WhatsApp tetap jalan. Pantau di AI Studio |
 
 ## Urutan Pengerjaan Berikutnya
 

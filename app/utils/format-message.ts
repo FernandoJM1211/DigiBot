@@ -20,12 +20,19 @@ function escapeHtml(text: string): string {
 
 const LINK_ATTRS = 'target="_blank" rel="noopener noreferrer"'
 
+/**
+ * Tautan markdown `[teks](https://...)` ATAU URL polos, dalam SATU regex.
+ * Wajib satu kali lewat: bila dua replace berurutan, URL polos bisa cocok di dalam `href` yang baru dibuat
+ * lalu menyisipkan tanda kutip dan atribut baru (mis. `onmouseover`) — celah XSS (audit keamanan K-29).
+ */
+const LINK_PATTERN = /\[([^\]]+)\]\((https?:\/\/[^\s()]+)\)|(^|[\s(])(https?:\/\/[^\s<()]+[^\s<().,;:!?])/g
+
 function formatInline(escaped: string): string {
   return escaped
-    // [teks](https://...)
-    .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, (_, label: string, url: string) => `<a href="${url}" ${LINK_ATTRS}>${label}</a>`)
-    // URL polos (tidak didahului tanda kutip atau ">", agar tautan di atas tidak diproses dua kali)
-    .replace(/(^|[\s(])(https?:\/\/[^\s<)]+[^\s<).,;:!?])/g, (_, before: string, url: string) => `${before}<a href="${url}" ${LINK_ATTRS}>${url}</a>`)
+    .replace(LINK_PATTERN, (_, label: string | undefined, linkUrl: string | undefined, before: string | undefined, plainUrl: string | undefined) =>
+      label !== undefined
+        ? `<a href="${linkUrl}" ${LINK_ATTRS}>${label}</a>`
+        : `${before}<a href="${plainUrl}" ${LINK_ATTRS}>${plainUrl}</a>`)
     .replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>')
 }
 
